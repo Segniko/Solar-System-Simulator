@@ -1,0 +1,77 @@
+// tasks.json -- lets VS Code run the build, so Ctrl+Shift+B works and the
+// debugger can rebuild before it launches.
+//
+// This file was missing from the project. Without it the .vscode folder knew how
+// to *read* the code (c_cpp_properties.json) and how to *debug* it
+// (launch.json), but had no idea how to build it -- so F5 would happily launch
+// a stale executable, or none at all.
+//
+// The division of labour across the four .vscode files:
+//
+//   c_cpp_properties.json   how the editor PARSES the code   (IntelliSense)
+//   tasks.json              how the editor BUILDS  the code  <- this file
+//   launch.json             how the editor DEBUGS  the code
+//   settings.json           per-extension settings for this workspace
+//
+// Note that none of them contains build knowledge of its own: the task below
+// just shells out to build.ps1. That is deliberate. The build must behave
+// identically from the terminal, from Explorer, and from the editor, which it
+// can only do if there is exactly one definition of it.
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Ctrl+Shift+B runs this one, because of "isDefault" below.
+      "label": "build",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/build.ps1"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      // Teaches VS Code to read g++'s "file:line:col: error: message" output and
+      // turn each one into a clickable entry in the Problems panel.
+      "problemMatcher": "$gcc",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      // Same build with -O0 -g. Debugging an -O2 binary is miserable -- the
+      // optimiser reorders statements and discards variables, so the cursor
+      // jumps around and half your locals read "<optimized out>". launch.json
+      // runs this as its preLaunchTask for exactly that reason.
+      "label": "build-debug",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/build.ps1",
+        "-Debug"
+      ],
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "rebuild",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/build.ps1",
+        "-Clean"
+      ],
+      "group": "build",
+      "problemMatcher": "$gcc"
+    }
+  ]
+}

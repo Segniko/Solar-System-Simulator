@@ -1,0 +1,1 @@
+﻿-std=c++17 -Wall -Wextra -pipe -DFREEGLUT_STATIC -O2 -IC:\msys64\ucrt64\include -LC:\msys64\ucrt64\lib -static -static-libgcc -static-libstdc++ -mwindows -lfreeglut -lopengl32 -lglu32 -lwinmm -lgdi32 -luser32 -lkernel32 -lole32 -lshell32 -ladvapi32

@@ -1,0 +1,58 @@
+// c_cpp_properties.json -- configuration for the C/C++ extension's IntelliSense.
+//
+// IMPORTANT: this file has NOTHING to do with building. Nothing here is passed
+// to g++, and changing it cannot break or fix a compile. It exists purely so the
+// editor can parse the code the same way the compiler will -- that is what
+// produces go-to-definition, hover types, autocomplete, and the red squiggles.
+//
+// The mental model: build.ps1 owns the real build; this file is a *description*
+// of that build for the editor's benefit. When the two drift apart you get the
+// classic confusing state -- squiggles everywhere but a clean compile, or worse,
+// a clean-looking editor and a failing build. Keeping them in step is the whole
+// job of this file.
+//
+// (These .vscode files are JSON with comments -- "JSONC". VS Code accepts //
+// comments here even though strict JSON would not.)
+{
+  "configurations": [
+    {
+      "name": "windows-gcc-x64",
+
+      // Extra folders to search for #include. ** means "and all subfolders", so
+      // this covers src/. The MSYS2 path is listed explicitly for robustness:
+      // because compilerPath is set below, the extension already interrogates
+      // g++ for its built-in system include directories and would find
+      // GL/freeglut.h anyway -- but stating it means IntelliSense still resolves
+      // if that query ever fails.
+      "includePath": [
+        "${workspaceFolder}/**",
+        "C:/msys64/ucrt64/include"
+      ],
+
+      // Preprocessor symbols, mirroring the -D flags in build.ps1. Without
+      // FREEGLUT_STATIC here the editor reads the *other* branch of the #ifdef
+      // inside freeglut.h than the compiler does -- harmless in this case, but
+      // exactly the kind of mismatch that makes IntelliSense disagree with
+      // reality. Mirror every -D you add to build.ps1.
+      "defines": [
+        "FREEGLUT_STATIC"
+      ],
+
+      // Which compiler to imitate. The extension actually runs this executable
+      // to ask for its default include paths and built-in macros, which is how
+      // it knows where <vector> and <GL/gl.h> live without being told.
+      "compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
+
+      // Language standards. c++17 matches the -std=c++17 in build.ps1; leaving
+      // it at ${default} risks the editor flagging valid C++17 as an error.
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+
+      // Tells IntelliSense to emulate GCC-on-Windows-x64 semantics rather than
+      // MSVC's -- different built-in macros, different type sizes, different
+      // extensions.
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}
