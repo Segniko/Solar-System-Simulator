@@ -6,13 +6,7 @@ surface is generated procedurally at startup, and every distance the interface
 quotes is a true physical measurement rather than a number scaled to fit the
 screen.
 
-> **New to the codebase?** [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) is the
-> companion to this file: what GLUT and freeglut are, how the toolchain and
-> build scripts work, what each `.vscode` file does, and a suggested reading
-> order through `src/`. This README describes *what* the program does; the
-> guide explains *how it works and why it is built this way*.
-
----
+![alt text](Solar-System-Simulator.png)
 
 ## Building
 
