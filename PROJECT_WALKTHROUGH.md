@@ -1,9 +1,5 @@
 # Solar System Simulator: Comprehensive Architecture and Defense Guide
 
-*This document is the ultimate script and reference guide for our group presentation. It is written from our perspective so we can easily use it to present our work, defend our design choices, and explain the deep mechanics behind every single file in the project.*
-
----
-
 ## The Core Concept
 
 We built a real time 3D Solar System Simulator from scratch in C++. Instead of relying on a heavy pre built engine like Unity or Unreal, we wrote our own graphics and physics engine using OpenGL. 
